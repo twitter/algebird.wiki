@@ -7,3 +7,4 @@ Please add more below:
 * [Simmer](https://github.com/avibryant/simmer)
 * [Summingbird](https://github.com/twitter/summingbird)
 * [Packetloop](https://www.packetloop.com) see [this tweet](https://twitter.com/cloudjunky/status/355073917720858626)
+* Ebay uses it for machine learning: [ScalaDays talk](http://parleys.com/play/51c2e0f3e4b0ed877035684f/chapter0/about)
