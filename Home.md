@@ -8,3 +8,16 @@ Please add more below:
 * [Summingbird](https://github.com/twitter/summingbird)
 * [Packetloop](https://www.packetloop.com) see [this tweet](https://twitter.com/cloudjunky/status/355073917720858626)
 * Ebay uses it for machine learning: [ScalaDays talk](http://parleys.com/play/51c2e0f3e4b0ed877035684f/chapter0/about)
+
+## Documentation TODOS
+
+Ideally we'd have documentation on the overall concepts and on each of the interesting data structures.
+
+- [[The Basic Traits]]
+- [[HyperLogLog]]
+- [[CountMinSketch]]
+- [[SketchMap]]
+- [[Bloom Filters]]
+- [[The Five Moments]]
+- [[Serializing Algebird's Case Classes]]
+- [[Algebird and Bijection]]
