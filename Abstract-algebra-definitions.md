@@ -55,7 +55,7 @@ Moreover, it is an *abelian group* if it satisfies the property:
 - Integers *Z* are an abelian group under addition
 - Natural numbers are *not* a group under addition (given a number *x* in *N*, *-x* is not in *N*)
 - Neither integers nor natural numbers are a group under multiplication, but the set of rational
-  numbers (`n/d` for any n and d &isin; N where d &ne; 0) is a (albelian) group under
+  numbers (`n/d` for any n and d &isin; N where d &ne; 0) is a (abelian) group under
   multiplication.
 
 
@@ -66,7 +66,7 @@ Whereas a group is defined by a set and a single operation, a ring is defined by
 operations.  Given a set *R* and operations `*` and `+`, we say that `(R, +, *)` is a ring if it
 satisfies the following properties:
 
-- `(R, +)` is an albelian group
+- `(R, +)` is an abelian group
 - For any x and y &isin; R, `x * y` &isin; R.
 - For any x, y, and z &isin; R, `(x * y) * z = x * (y * z)`.
 - For any x, y, and z &isin; R, `x * (y + z) = x * y + x * z` and `(x + y) * z = x * z + y * z`
@@ -97,7 +97,7 @@ A few other types of rings:
 ## Fields
 
 A field is a commutative ring in which every non-zero element contains a multiplicative inverse.
-Equivalently, `(F, +, *)` is a field if `(F', *)` is an albelian group where `F'` is the set of
+Equivalently, `(F, +, *)` is a field if `(F', *)` is an abelian group where `F'` is the set of
 non-zero elements in F.
 
 #### Examples of fields
