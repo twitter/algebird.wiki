@@ -36,7 +36,7 @@ We also say that *M is a monoid under *.*
 
 - The natural numbers *N* are monoids under addition
 - *N* is a monoid under multiplication.
-- Strings form a semigroup under concatenation (`""` is the identity element)
+- Strings form a monoid under concatenation (`""` is the identity element)
 
 
 
