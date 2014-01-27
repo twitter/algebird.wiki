@@ -42,7 +42,7 @@ We also say that *M is a monoid under *.*
 
 ## Groups
 
-We say that `(G, *)` is a *group* if it a Monoid that also satisfies the following property:
+We say that `(G, *)` is a *group* if it is a Monoid that also satisfies the following property:
 
 * *Invertibility*: For every x &isin; G there is an xinv such that `x * xinv = xinv * x = e`
 
