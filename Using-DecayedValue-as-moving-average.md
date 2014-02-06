@@ -42,7 +42,6 @@ data.zipWithIndex.scanLeft(0.0) { (previous, (value, time)) =>
 
 You will see that the averages are pretty close to each other.
 
--------
 
 # FAQ
 
