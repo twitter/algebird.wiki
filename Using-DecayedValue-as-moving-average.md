@@ -1,4 +1,4 @@
-A DecayedValue can be translated into a decaying average (or a moving average). Please see an explanation of different averages here: [The Decaying Average](http://donlehmanjr.com/Science/03%20Decay%20Ave/032.htm).
+A DecayedValue can be approximately computed into a moving average. Please see an explanation of different averages here: [The Decaying Average](http://donlehmanjr.com/Science/03%20Decay%20Ave/032.htm).
 
 @johnynek mentioned that:
 
@@ -47,4 +47,4 @@ You will see that the averages are pretty close to each other.
 
 ### Is a DecayedValue average better than a moving average?
 
-Not a clue
+Not a clue. Why is it better to use a DecayedValue average? Is it easier to compute?
