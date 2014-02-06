@@ -12,6 +12,7 @@ Please add more below:
 ## Documentation
 
 - [[Abstract algebra definitions]]
+- [[Using DecayedValue as moving average]]
 
 ## Documentation TODOS
 
