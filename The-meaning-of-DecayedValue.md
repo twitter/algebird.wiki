@@ -8,7 +8,7 @@ A DecayedValue can be translated into a decaying average (or a moving average). 
 
 See the related issue: https://github.com/twitter/algebird/issues/235
 
-Here is the code example for computing a DecayedValue moving average:
+Here is the code example for computing a DecayedValue average:
 
 ```scala
 import com.twitter.algebird.Monoid
@@ -30,7 +30,7 @@ data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, (value, time)
 }
 ```
 
-Running the above code in comparison with a simple moving average:
+Running the above code in comparison with a moving average:
 
 ```scala
 data.zipWithIndex.scanLeft(0.0) { (previous, (value, time)) =>
@@ -46,6 +46,6 @@ You will see that the averages are pretty close to each other.
 
 # FAQ
 
-### Is a decayed average better than a simple moving average?
+### Is a DecayedValue average better than a moving average?
 
 Not a clue
