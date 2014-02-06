@@ -1,0 +1,51 @@
+A DecayedValue can be translated into a decaying average (or a moving average). Please see an explanation of different averages here: [The Decaying Average](http://donlehmanjr.com/Science/03%20Decay%20Ave/032.htm).
+
+@johnynek mentioned that:
+
+> a DecayedValue is approximately like a moving average value with window size of the half-life. It is EXACTLY a sample of the Laplace transform of the signal of values. Therefore, if we normalize a decayed valye with halflife/ln(2), which is the integral of exp(-t(ln(2))/halflife) from 0 to infinity. We get a moving average of the window size equal to halflife.
+
+(I have no idea what it means; If anybody could help me explain how this connects to Laplace transform in a mathematical sense, it'd be great)
+
+See the related issue: https://github.com/twitter/algebird/issues/235
+
+Here is the code example for computing a DecayedValue moving average:
+
+```scala
+import com.twitter.algebird.Monoid
+import com.twitter.algebird.DecayedValue
+
+val data = {
+  val rnd = new scala.util.Random
+  (1 to 100).map { _ => rand.nextInt(1000).toDouble }.toSeq
+}
+
+val HalfLife = 10.0
+val normalization = HalfLife / math.log(2)
+
+implicit val monoid = DecayedValue.monoidWithEpsilon(1e-3)
+data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, (value, time)) =>
+  val decayed = Monoid.plus(previous, DecayedValue.build(value, time, HalfLife))
+  println("At %d: decayed=%f", time, (decayed.value / normalization))
+  decayed
+}
+```
+
+Running the above code in comparison with a simple moving average:
+
+```scala
+data.zipWithIndex.scanLeft(0.0) { (previous, (value, time)) =>
+  val avg = (value + avg * (HaflLife - 1.0)) / HalfLife
+  println("At %d: windowed=%f", time, avg)
+  avg
+}
+```
+
+You will see that the averages are pretty close to each other.
+
+-------
+
+# FAQ
+
+### Is a decayed average better than a simple moving average?
+
+Not a clue
