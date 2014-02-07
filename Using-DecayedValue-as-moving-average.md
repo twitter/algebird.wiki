@@ -47,4 +47,4 @@ You will see that the averages are pretty close to each other.
 
 ### Is a DecayedValue average better than a moving average?
 
-Not a clue. Why is it better to use a DecayedValue average? Is it easier to compute?
+DecayedValue gives an exponential moving average. A standard windowed moving average of N points requires O(N) memory. An exponential moving average takes O(1) memory. That's the win. Usually one, or a few, exponential moving averages gives you what you need cheaper than the naive approach of keeping 100 or 1000 recent points.
