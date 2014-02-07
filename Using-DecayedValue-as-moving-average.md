@@ -53,3 +53,4 @@ DecayedValue gives an exponential moving average. A standard windowed moving ave
 
 A simple decayed average looks like this: `val avg = (value + previousAvg * (HaflLife - 1.0)) / HalfLife`
 
+In a way, a DecayedValue average is a simple decayed average with different scaling factor.
