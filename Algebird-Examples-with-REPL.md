@@ -31,9 +31,10 @@ actualSize: Int = 5
 
 scala> val estimate = approxSizeOf.estimate
 estimate: Long = 4
-```scala
+```
 
 # Bloom Filter
+```scala
 import com.twitter.algebird._
 val NUM_HASHES = 6
 val WIDTH = 32
@@ -55,9 +56,10 @@ approxBool: com.twitter.algebird.ApproximateBoolean = ApproximateBoolean(true,0.
 
 scala> val res = approxBool.isTrue
 res: Boolean = true
+```
 
 # Count Min Sketch
-
+```scala
 import com.twitter.algebird._
 val DELTA = 1E-10
 val EPS = 0.001
@@ -108,9 +110,10 @@ scala> val cms = CMS_MONOID.create(data)
  cannot be applied to (List[java.lang.String])
        val cms = CMS_MONOID.create(data)
                             ^
+```
 
 # Sketch Map
-
+```scala
 import com.twitter.algebird._
 val DELTA = 1E-8
 val EPS = 0.001
@@ -162,3 +165,4 @@ res20: Long = 0
 
 scala> MONOID.frequency(sm, "3")
 res21: Long = 2
+```
