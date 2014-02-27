@@ -8,6 +8,7 @@ The goal of this page is to show you how easy it is to experiment with Algebird 
 import com.twitter.algebird._
 
 # Hyperloglog
+```scala
 import HyperLogLog._
 
 scala> val hll = new HyperLogLogMonoid(4)
@@ -30,6 +31,7 @@ actualSize: Int = 5
 
 scala> val estimate = approxSizeOf.estimate
 estimate: Long = 4
+```scala
 
 # Bloom Filter
 import com.twitter.algebird._
