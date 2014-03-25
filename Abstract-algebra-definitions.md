@@ -9,7 +9,7 @@ from University of Southern Mississipi professor John Perry.
 Given a set S and an operation `*`, we say that `(S, *)` is a *semigroup* if it satisfies the
 following properties for any x, y, z &isin; S:
 
-* *Closure*: `x * y` &isin; M
+* *Closure*: `x * y` &isin; S
 * *Associativity*: `(x * y) * z = x * (y * z)`
 
 We also say that *S forms a semigroup under **.
