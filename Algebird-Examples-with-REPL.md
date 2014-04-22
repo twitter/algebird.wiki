@@ -10,6 +10,13 @@ import com.twitter.algebird._
 # Hyperloglog
 ```scala
 import HyperLogLog._
+val hll = new HyperLogLogMonoid(4)
+val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
+val seqHll = data.map { hll(_) }
+val sumHll = hll.sum(seqHll)
+val approxSizeOf = hll.sizeOf(sumHll)
+val actualSize = data.toSet.size
+val estimate = approxSizeOf.estimate
 
 scala> val hll = new HyperLogLogMonoid(4)
 hll: com.twitter.algebird.HyperLogLogMonoid = com.twitter.algebird.HyperLogLogMonoid@3ac80fd9
@@ -40,6 +47,9 @@ val NUM_HASHES = 6
 val WIDTH = 32
 val SEED = 1
 val bfMonoid = new BloomFilterMonoid(NUM_HASHES, WIDTH, SEED)
+val bf = bfMonoid.create("1", "2", "3", "4", "100")
+val approxBool = bf.contains("1")
+val res = approxBool.isTrue
 
 scala> val bfMonoid = new BloomFilterMonoid(NUM_HASHES, WIDTH, SEED)
 bfMonoid: com.twitter.algebird.BloomFilterMonoid = BloomFilterMonoid(6,32,1)
@@ -71,6 +81,8 @@ cms.totalCount
 cms.frequency(1L).estimate
 cms.frequency(2L).estimate
 cms.frequency(3L).estimate
+val data = List("1", "2", "3", "4", "5")
+val cms = CMS_MONOID.create(data)
 
 scala> val DELTA = 1E-10
 scala> val EPS = 0.001
