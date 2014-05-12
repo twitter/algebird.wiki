@@ -178,3 +178,10 @@ res20: Long = 0
 scala> MONOID.frequency(sm, "3")
 res21: Long = 2
 ```
+
+# Max
+
+```
+scala> Max(10) + Max(30) + Max(20)
+res22: com.twitter.algebird.Max[Int] = Max(30)
+```
