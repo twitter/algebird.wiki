@@ -184,4 +184,14 @@ res21: Long = 2
 ```
 scala> Max(10) + Max(30) + Max(20)
 res22: com.twitter.algebird.Max[Int] = Max(30)
+
+scala> // Let's have a popularity contest on Twitter.  The user with the most followers wins!
+scala> val barackobama = TwitterUser("BarackObama", 40267391)
+scala> val katyperry = TwitterUser("katyperry", 48013573)
+scala> val ladygaga = TwitterUser("ladygaga", 40756470)
+scala> val miguno = TwitterUser("miguno", 731) // I participate, too.  Olympic spirit!
+scala> val taylorswift = TwitterUser("taylorswift13", 37125055)
+
+scala> val winner: Max[TwitterUser] = Max(barackobama) + Max(katyperry) + Max(ladygaga) + Max(miguno) + Max(taylorswift)
+scala> assert(winner.get == katyperry)
 ```
