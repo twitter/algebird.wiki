@@ -181,7 +181,7 @@ res21: Long = 2
 
 # Max
 
-```
+```scala
 scala> Max(10) + Max(30) + Max(20)
 res22: com.twitter.algebird.Max[Int] = Max(30)
 
