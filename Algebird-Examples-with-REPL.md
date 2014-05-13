@@ -185,15 +185,36 @@ res21: Long = 2
 scala> Max(10) + Max(30) + Max(20)
 res22: com.twitter.algebird.Max[Int] = Max(30)
 
-scala> // Let's have a popularity contest on Twitter.  The user with the most followers wins!
+scala> case class TwitterUser(val name: String, val numFollowers: Int) extends Ordered[TwitterUser] {
+         def compare(that: TwitterUser): Int = {
+           val c = this.numFollowers - that.numFollowers
+           if (c == 0) this.name.compareTo(that.name) else c
+           }
+       }
+res23: defined class TwitterUser
+
 scala> val barackobama = TwitterUser("BarackObama", 40267391)
+res24: barackobama: TwitterUser = TwitterUser(BarackObama,40267391)
+
+scala> // Let's have a popularity contest on Twitter.  The user with the most followers wins!
+
+scala> val barackobama = TwitterUser("BarackObama", 40267391)
+res25: barackobama: TwitterUser = TwitterUser(BarackObama,40267391)
+
 scala> val katyperry = TwitterUser("katyperry", 48013573)
+res26: katyperry: TwitterUser = TwitterUser(katyperry,48013573)
+
 scala> val ladygaga = TwitterUser("ladygaga", 40756470)
+res27: ladygaga: TwitterUser = TwitterUser(ladygaga,40756470)
+
 scala> val miguno = TwitterUser("miguno", 731) // I participate, too.  Olympic spirit!
+res28: miguno: TwitterUser = TwitterUser(miguno,731)
+
 scala> val taylorswift = TwitterUser("taylorswift13", 37125055)
+res29: taylorswift: TwitterUser = TwitterUser(taylorswift13,37125055)
 
 scala> val winner: Max[TwitterUser] = Max(barackobama) + Max(katyperry) + Max(ladygaga) + Max(miguno) + Max(taylorswift)
-scala> assert(winner.get == katyperry)
+res30: winner: com.twitter.algebird.Max[TwitterUser] = Max(TwitterUser(katyperry,48013573))
 ```
 
 # General
