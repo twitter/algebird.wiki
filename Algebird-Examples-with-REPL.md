@@ -217,6 +217,12 @@ scala> val winner: Max[TwitterUser] = Max(barackobama) + Max(katyperry) + Max(la
 res30: winner: com.twitter.algebird.Max[TwitterUser] = Max(TwitterUser(katyperry,48013573))
 ```
 
+# Min
+```scala
+scala> Min(10) + Min(20) + Min(30)
+res5: com.twitter.algebird.Min[Int] = Min(10)
+```
+
 # General
 
 ```scala
