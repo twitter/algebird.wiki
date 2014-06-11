@@ -28,7 +28,7 @@ implicit val monoid = DecayedValue.monoidWithEpsilon(1e-3)
 data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, data) =>
   val (value, time) = data
   val decayed = Monoid.plus(previous, DecayedValue.build(value, time, HalfLife))
-  println("At %d: decayed=%f", time, (decayed.value / normalization))
+  println("At %d: decayed=%f".format(time, (decayed.value / normalization)))
   decayed
 }
 
@@ -37,9 +37,10 @@ data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, data) =>
 Running the above code in comparison with a simple decayed average:
 
 ```scala
-data.zipWithIndex.scanLeft(0.0) { (previous, (value, time)) =>
-  val avg = (value + avg * (HaflLife - 1.0)) / HalfLife
-  println("At %d: windowed=%f", time, avg)
+data.zipWithIndex.scanLeft(0.0) { (previous, data) =>
+  val (value, time) = data
+  val avg = (value + time * (HalfLife - 1.0)) / HalfLife
+  println("At %d: windowed=%f".format(time, avg))
   avg
 }
 ```
