@@ -11,23 +11,27 @@ See the related issue: https://github.com/twitter/algebird/issues/235
 Here is the code example for computing a DecayedValue average:
 
 ```scala
+
 import com.twitter.algebird.Monoid
 import com.twitter.algebird.DecayedValue
 
 val data = {
   val rnd = new scala.util.Random
-  (1 to 100).map { _ => rand.nextInt(1000).toDouble }.toSeq
+  (1 to 100).map { _ => rnd.nextInt(1000).toDouble }.toSeq
 }
 
 val HalfLife = 10.0
 val normalization = HalfLife / math.log(2)
 
 implicit val monoid = DecayedValue.monoidWithEpsilon(1e-3)
-data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, (value, time)) =>
+
+data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, data) =>
+  val (value, time) = data
   val decayed = Monoid.plus(previous, DecayedValue.build(value, time, HalfLife))
   println("At %d: decayed=%f", time, (decayed.value / normalization))
   decayed
 }
+
 ```
 
 Running the above code in comparison with a simple decayed average:
