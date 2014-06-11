@@ -39,7 +39,7 @@ Running the above code in comparison with a simple decayed average:
 ```scala
 data.zipWithIndex.scanLeft(0.0) { (previous, data) =>
   val (value, time) = data
-  val avg = (value + time * (HalfLife - 1.0)) / HalfLife
+  val avg = (value + previous * (HalfLife - 1.0)) / HalfLife
   println("At %d: windowed=%f".format(time, avg))
   avg
 }
