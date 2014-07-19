@@ -123,6 +123,28 @@ scala> val cms = CMS_MONOID.create(data)
        val cms = CMS_MONOID.create(data)
                             ^
 ```
+# Decayed Value (aka. moving average)
+```scala
+import com.twitter.algebird.Monoid
+import com.twitter.algebird.DecayedValue
+
+val data = {
+  val rnd = new scala.util.Random
+  (1 to 100).map { _ => rnd.nextInt(1000).toDouble }.toSeq
+}
+
+val HalfLife = 10.0
+val normalization = HalfLife / math.log(2)
+
+implicit val monoid = DecayedValue.monoidWithEpsilon(1e-3)
+
+data.zipWithIndex.scanLeft(Monoid.zero[DecayedValue]) { (previous, data) =>
+  val (value, time) = data
+  val decayed = Monoid.plus(previous, DecayedValue.build(value, time, HalfLife))
+  println("At %d: decayed=%f".format(time, (decayed.value / normalization)))
+  decayed
+}
+```
 
 # Sketch Map
 ```scala
