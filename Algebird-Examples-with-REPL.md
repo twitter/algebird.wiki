@@ -354,21 +354,35 @@ res5: com.twitter.algebird.Min[Int] = Min(10)
 # General
 
 ```scala
-scala> import com.twitter.algebird.Operators._
+
+scala> val data2 = Map(1 -> 1, 2 -> 1)
+data2: scala.collection.immutable.Map[Int,Int] = Map(1 -> 1, 2 -> 1)
+
+scala> val data1 =  Map(1 -> 3, 2 -> 5, 3 -> 7, 5 -> 1)
+data1: scala.collection.immutable.Map[Int,Int] = Map(1 -> 3, 2 -> 5, 3 -> 7, 5 -> 1)
+
+scala> data1 + data2
+<console>:13: error: type mismatch;
+ found   : scala.collection.immutable.Map[Int,Int]
+ required: (Int, ?)
+              data1 + data2
+                      ^
+
+scala>  import com.twitter.algebird.Operators._
 import com.twitter.algebird.Operators._
 
-scala> Map(1 -> 3, 2 -> 5, 3 -> 7, 5 -> 1) + Map(1 -> 1, 2 -> 1)
-res0: scala.collection.immutable.Map[Int,Int] = Map(1 -> 4, 2 -> 6, 3 -> 7, 5 -> 1)
+scala> data1 + data2
+res1: scala.collection.immutable.Map[Int,Int] = Map(1 -> 4, 2 -> 6, 3 -> 7, 5 -> 1)
 
 scala> Set(1,2,3) + Set(3,4,5)
-res1: scala.collection.immutable.Set[Int] = Set(5, 1, 2, 3, 4)
+res2: scala.collection.immutable.Set[Int] = Set(5, 1, 2, 3, 4)
 
 scala> List(1,2,3) + List(3,4,5)
-res2: List[Int] = List(1, 2, 3, 3, 4, 5)
+res3: List[Int] = List(1, 2, 3, 3, 4, 5)
 
 scala> Map(1 -> 3, 2 -> 4, 3 -> 1) * Map(2 -> 2)
-res3: scala.collection.immutable.Map[Int,Int] = Map(2 -> 8)
+res4: scala.collection.immutable.Map[Int,Int] = Map(2 -> 8)
 
 scala> Map(1 -> Set(2,3), 2 -> Set(1)) + Map(2 -> Set(2,3))
-res4: scala.collection.immutable.Map[Int,scala.collection.immutable.Set[Int]] = Map(1 -> Set(2, 3), 2 -> Set(1, 2, 3))
+res5: scala.collection.immutable.Map[Int,scala.collection.immutable.Set[Int]] = Map(1 -> Set(2, 3), 2 -> Set(1, 2, 3))
 ```
