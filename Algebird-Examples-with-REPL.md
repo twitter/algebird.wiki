@@ -344,11 +344,18 @@ res29: winner: com.twitter.algebird.Max[TwitterUser] = Max(TwitterUser(katyperry
 
 # Min
 ```scala
+scala>  Min(10) + Min(20) + Min(30)
+<console>:11: error: type mismatch;
+ found   : com.twitter.algebird.Min[Int]
+ required: String
+               Min(10) + Min(20) + Min(30)
+                            ^
+
 scala> import com.twitter.algebird.Operators._
 import com.twitter.algebird.Operators._
 
-scala> Min(10) + Min(20) + Min(30)
-res5: com.twitter.algebird.Min[Int] = Min(10)
+scala>  Min(10) + Min(20) + Min(30)
+res1: com.twitter.algebird.Min[Int] = Min(10)
 ```
 
 # General - Adding collections
