@@ -351,7 +351,7 @@ scala> Min(10) + Min(20) + Min(30)
 res5: com.twitter.algebird.Min[Int] = Min(10)
 ```
 
-# General
+# General - Adding collections
 
 ```scala
 
