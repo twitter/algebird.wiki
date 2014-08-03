@@ -82,6 +82,7 @@ cms.frequency(1L).estimate
 cms.frequency(2L).estimate
 cms.frequency(3L).estimate
 val data = List("1", "2", "3", "4", "5")
+val cms = CMS_MONOID.create(data)
 
 
 scala> val DELTA = 1E-10
