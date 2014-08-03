@@ -82,7 +82,7 @@ cms.frequency(1L).estimate
 cms.frequency(2L).estimate
 cms.frequency(3L).estimate
 val data = List("1", "2", "3", "4", "5")
-val cms = CMS_MONOID.create(data)
+
 
 scala> val DELTA = 1E-10
 scala> val EPS = 0.001
@@ -109,19 +109,9 @@ res7: Long = 0
 scala> cms.frequency(3L).estimate
 res8: Long = 1
 
-
 scala> val data = List("1", "2", "3", "4", "5")
 data: List[java.lang.String] = List(1, 2, 3, 4, 5)
 
-scala>
-
-scala> val cms = CMS_MONOID.create(data)
-<console>:18: error: overloaded method value create with alternatives:
-  (data: Seq[Long])com.twitter.algebird.CMS <and>
-  (item: Long)com.twitter.algebird.CMS
- cannot be applied to (List[java.lang.String])
-       val cms = CMS_MONOID.create(data)
-                            ^
 ```
 # Decayed Value (aka. moving average)
 ```scala
