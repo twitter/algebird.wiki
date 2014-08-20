@@ -3,6 +3,8 @@
 The goal of this page is to show you how easy it is to experiment with Algebird data structures with a REPL. Most of the examples are taken from Algebird tests which, incidentally, is a great way to learn how to use Algebird until the documentation is fleshed out.
 
 # Preliminaries
+[tw-mbp13-pwagle algebird (develop)]$ git clone https://github.com/twitter/algebird.git
+[tw-mbp13-pwagle algebird (develop)]$ cd algebird
 [tw-mbp13-pwagle algebird (develop)]$ ./sbt "project algebird-core" console
 
 import com.twitter.algebird._
