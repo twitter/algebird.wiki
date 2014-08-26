@@ -9,7 +9,7 @@ The goal of this page is to show you how easy it is to experiment with Algebird 
 
 [tw-mbp13-pwagle algebird (develop)]$ `./sbt "project algebird-core" console`
 
-import com.twitter.algebird._
+`import com.twitter.algebird._`
 
 # Hyperloglog
 ```scala
