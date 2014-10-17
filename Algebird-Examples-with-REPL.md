@@ -361,7 +361,7 @@ scala>  Min(10) + Min(20) + Min(30)
 res1: com.twitter.algebird.Min[Int] = Min(10)
 ```
 
-# General - Adding collections
+# General - Adding and Multiplication of collections
 
 ```scala
 
@@ -384,15 +384,18 @@ import com.twitter.algebird.Operators._
 scala> data1 + data2
 res1: scala.collection.immutable.Map[Int,Int] = Map(1 -> 4, 2 -> 6, 3 -> 7, 5 -> 1)
 
+scala> data1 * data2
+res2: scala.collection.immutable.Map[Int,Int] = Map(1 -> 3, 2 -> 5)
+
 scala> Set(1,2,3) + Set(3,4,5)
-res2: scala.collection.immutable.Set[Int] = Set(5, 1, 2, 3, 4)
+res3: scala.collection.immutable.Set[Int] = Set(5, 1, 2, 3, 4)
 
 scala> List(1,2,3) + List(3,4,5)
-res3: List[Int] = List(1, 2, 3, 3, 4, 5)
+res4: List[Int] = List(1, 2, 3, 3, 4, 5)
 
 scala> Map(1 -> 3, 2 -> 4, 3 -> 1) * Map(2 -> 2)
-res4: scala.collection.immutable.Map[Int,Int] = Map(2 -> 8)
+res5: scala.collection.immutable.Map[Int,Int] = Map(2 -> 8)
 
 scala> Map(1 -> Set(2,3), 2 -> Set(1)) + Map(2 -> Set(2,3))
-res5: scala.collection.immutable.Map[Int,scala.collection.immutable.Set[Int]] = Map(1 -> Set(2, 3), 2 -> Set(1, 2, 3))
+res6: scala.collection.immutable.Map[Int,scala.collection.immutable.Set[Int]] = Map(1 -> Set(2, 3), 2 -> Set(1, 2, 3))
 ```
