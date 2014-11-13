@@ -13,6 +13,8 @@ The goal of this page is to show you how easy it is to experiment with Algebird 
 
 # Max
 
+Example from http://www.michael-noll.com/blog/2013/12/02/twitter-algebird-monoid-monad-for-large-scala-data-analytics/
+
 ```scala
 
 scala> import com.twitter.algebird.Operators._
