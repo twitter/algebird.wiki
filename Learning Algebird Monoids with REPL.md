@@ -1,6 +1,24 @@
+# Table of Contents
+
+* Overview
+* Preliminaries
+* Max
+* Hyperloglog
+* Bloom Filter
+* QTree
+* Count Min Sketch
+* Decayed Value (aka. moving average)
+* Sketch Map
+* Min
+* General - Adding and Multiplication of collections
+
 # Overview
 
-The goal of this page is to show you how easy it is to experiment with Algebird data structures with a REPL. Most of the examples are taken from Algebird tests which, incidentally, is a great way to learn how to use Algebird until the documentation is fleshed out.
+The goal of this page is to show you how easy it is to learn and experiment with Algebird data structures with a REPL. Most of the examples are taken from Algebird tests which, incidentally, are a great way to learn how to use Algebird until the documentation is fleshed out.
+
+It is helpful to have a conceptual understanding of Algebird. Here are two good overview documents on Scalding and Algebird monoids:
+* http://www.michael-noll.com/blog/2013/12/02/twitter-algebird-monoid-monad-for-large-scala-data-analytics/
+* https://speakerdeck.com/samklr/algebird-abstract-algebra-for-big-data-analytics
 
 # Preliminaries
 [tw-mbp13-pwagle algebird (develop)]$ `git clone https://github.com/twitter/algebird.git`
