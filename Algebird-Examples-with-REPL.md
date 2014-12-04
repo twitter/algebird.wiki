@@ -1,0 +1,1 @@
+This page has moved to https://github.com/twitter/algebird/wiki/Learning-Algebird-Monoids-with-REPL
