@@ -114,6 +114,58 @@ scala> val res = approxBool.isTrue
 res: Boolean = true
 ```
 
+# QTree
+```scala
+scala> import com.twitter.algebird.QTree
+import com.twitter.algebird.QTree
+
+scala> val data = List(1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8)
+data: List[Int] = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8)
+
+scala> val seqQTree = data.map { QTree(_) }
+seqQTree: List[com.twitter.algebird.QTree[Long]] = List(QTree(1,0,1,1,None,None), QTree(1,0,1,1,None,None), QTree(2,0,1,2,None,None), QTree(2,0,1,2,None,None), QTree(3,0,1,3,None,None), QTree(3,0,1,3,None,None), QTree(4,0,1,4,None,None), QTree(4,0,1,4,None,None), QTree(5,0,1,5,None,None), QTree(5,0,1,5,None,None), QTree(6,0,1,6,None,None), QTree(6,0,1,6,None,None), QTree(7,0,1,7,None,None), QTree(7,0,1,7,None,None), QTree(8,0,1,8,None,None), QTree(8,0,1,8,None,None))
+
+scala> import com.twitter.algebird.QTreeSemigroup
+import com.twitter.algebird.QTreeSemigroup
+
+scala> val qtSemigroup = new QTreeSemigroup[Long](6)
+qtSemigroup: com.twitter.algebird.QTreeSemigroup[Long] = com.twitter.algebird.QTreeSemigroup@610c4ff8
+
+scala> val sum = qtSemigroup.sumOption(seqQTree).get
+sum: com.twitter.algebird.QTree[Long] = QTree(0,4,16,0,Some(QTree(0,3,14,0,Some(QTree(0,2,6,0,Some(QTree(0,1,2,0,None,Some(QTree(1,0,2,2,None,None)))),Some(QTree(1,1,4,0,Some(QTree(2,0,2,4,None,None)),Some(QTree(3,0,2,6,None,None)))))),Some(QTree(1,2,8,0,Some(QTree(2,1,4,0,Some(QTree(4,0,2,8,None,None)),Some(QTree(5,0,2,10,None,None)))),Some(QTree(3,1,4,0,Some(QTree(6,0,2,12,None,None)),Some(QTree(7,0,2,14,None,None)))))))),Some(QTree(1,3,2,0,Some(QTree(2,2,2,0,Some(QTree(4,1,2,0,Some(QTree(8,0,2,16,None,None)),None)),None)),None)))
+
+
+scala> val sum2 = seqQTree.reduce{qtSemigroup.plus(_,_)}
+sum2: com.twitter.algebird.QTree[Long] = QTree(0,4,16,0,Some(QTree(0,3,14,0,Some(QTree(0,2,6,0,Some(QTree(0,1,2,0,None,Some(QTree(1,0,2,2,None,None)))),Some(QTree(1,1,4,0,Some(QTree(2,0,2,4,None,None)),Some(QTree(3,0,2,6,None,None)))))),Some(QTree(1,2,8,0,Some(QTree(2,1,4,0,Some(QTree(4,0,2,8,None,None)),Some(QTree(5,0,2,10,None,None)))),Some(QTree(3,1,4,0,Some(QTree(6,0,2,12,None,None)),Some(QTree(7,0,2,14,None,None)))))))),Some(QTree(1,3,2,0,Some(QTree(2,2,2,0,Some(QTree(4,1,2,0,Some(QTree(8,0,2,16,None,None)),None)),None)),None)))
+
+scala> sum.count
+res120: Long = 16
+
+scala> sum.upperBound
+res121: Double = 16.0
+
+scala> sum.lowerBound
+res122: Double = 0.0
+
+scala> sum.quantileBounds(.5)
+res126: (Double, Double) = (4.0,5.0)
+
+scala> math.random
+res127: Double = 0.20926241895324948
+
+scala> 1 to 10
+res128: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+scala> sum.quantileBounds(.5)
+res129: (Double, Double) = (4.0,5.0)
+
+scala> sum.quantileBounds(.25)
+res130: (Double, Double) = (2.0,3.0)
+
+scala> sum.quantileBounds(.75)
+res131: (Double, Double) = (6.0,7.0)
+```
+
 # Count Min Sketch
 ```scala
 import com.twitter.algebird._
