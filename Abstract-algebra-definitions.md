@@ -54,8 +54,8 @@ Moreover, it is an *abelian group* if it satisfies the property:
 
 - Integers *Z* are an abelian group under addition
 - Natural numbers are *not* a group under addition (given a number *x* in *N*, *-x* is not in *N*)
-- Neither integers nor natural numbers are a group under multiplication, but the set of rational
-  numbers (`n/d` for any n and d &isin; N where d &ne; 0) is a (abelian) group under
+- Neither integers nor natural numbers are a group under multiplication, but the set of nonzero rational
+  numbers (`n/d` for any n, d &isin N, &ne 0, d &ne; 0) is an (abelian) group under
   multiplication.
 
 
