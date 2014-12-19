@@ -21,13 +21,13 @@ It is helpful to have a conceptual understanding of Algebird. Here are two good 
 * https://speakerdeck.com/samklr/algebird-abstract-algebra-for-big-data-analytics
 
 # Preliminaries
-[tw-mbp13-pwagle algebird (develop)]$ `git clone https://github.com/twitter/algebird.git`
 
-[tw-mbp13-pwagle algebird (develop)]$ `cd algebird`
-
-[tw-mbp13-pwagle algebird (develop)]$ `./sbt "project algebird-core" console`
-
-`import com.twitter.algebird._`
+```
+$ git clone https://github.com/twitter/algebird.git
+$ cd algebird
+$ ./sbt "project algebird-core" console
+scala> import com.twitter.algebird._
+```
 
 # Max
 
