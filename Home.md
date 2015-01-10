@@ -13,7 +13,7 @@ Please add more below:
 
 - [[Abstract algebra definitions]]
 - [[Using DecayedValue as moving average]]
-- [[Algebird Examples with REPL]]
+- [[Learning Algebird Monoids with REPLL]]
 
 ## Documentation TODOS
 
