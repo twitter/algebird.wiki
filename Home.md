@@ -14,6 +14,7 @@ Please add more below:
 - [[Abstract algebra definitions]]
 - [[Using DecayedValue as moving average]]
 - [[Learning Algebird Monoids with REPL]]
+- [Using Algebird Aggregators with Scalding](https://github.com/twitter/scalding/wiki/Aggregation-using-Algebird-Aggregators)
 - [Alice in Aggregatorland](https://gist.github.com/johnynek/814fc1e77aad1d295bb7), a REPL tutorial on using Algebird Aggregators.
 
 ## Documentation TODOS
