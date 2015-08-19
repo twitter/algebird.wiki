@@ -1,8 +1,10 @@
 HyperLogLog is an approximation algorithm that estimates the number of distinct elements in a multiset using a constant amount of memory. (See https://en.wikipedia.org/wiki/HyperLogLog)
 
-In Algebird, HLL is an abstract class that can be used like a multiset. Unlike a normal set, HLL's only ability is to report its approximate distinct count. If you want to be able to lookup whether elements are in the set, consider using a BloomFilter, which can both check for set membership and report approximate size, but is less memory-efficient than a HLL.
+In Algebird, the HLL class can be used like a set. You can create an HLL from an element, and you can combine HLLs using the `+` operation, which is like set union. Like most structures in Algebird, HLLs form a monoid, where set union (`+`) is the addition operation.
 
-Internally, HLL represents its elements using hashes, which are internally represented as `Array[Byte]`. For this reason, some HLL methods take an `Array[Byte]`, assuming that the user will convert the object to an `Array[Byte]`. However, to make using the HLLs easier, there are also generic methods that take any type `K` as long as there's evidence of a `Hash128[K]`, which represents a 128-bit hash function for objects of type `K`.
+Unlike a normal set, HLL cannot lookup whether elements are in the set. If you want to do this, consider using a BloomFilter, which can check elements for set membership, but is less memory-efficient than a HLL.
+
+> Note: Internally, HLL represents its elements using hashes, which are internally represented as `Array[Byte]`. For this reason, some HLL methods take an `Array[Byte]`, assuming that the user will convert the object to an `Array[Byte]`. However, to make using the HLLs easier, there are also generic methods that take any type `K` as long as there's evidence of a `Hash128[K]`, which represents a 128-bit hash function for objects of type `K`.
 
 HLLs cannot be instantiated directly. Instead, you must create them using one of the following strategies:
 
