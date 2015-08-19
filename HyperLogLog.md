@@ -7,7 +7,7 @@ HLLs cannot be instantiated directly. Instead, you must create them using one of
 ## HyperLogLogMonoid
 The `HyperLogLogMonoid` class is the simplest way to create HLLs. `HyperLogLogMonoid` is quite barebones, so, in most situations, it makes sense to use one of the other strategies mentioned below.
 
-### Create a HyperLogLogMonoid
+### Step 1: Create a HyperLogLogMonoid
 The HyperLogLogMonoid constructor takes an Int `bits`, which represents the number of bits of the hash function that the HLL uses. The more bits you use, the more space the HLLs will take up, and the more precise your estimates will be. For a better understanding of the space-to-accuracy trade-off, see [this table](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala#L197) or use one of the other strategies mentioned below, which allow you to specify the desired error.
 
 ```scala
@@ -15,7 +15,7 @@ import com.twitter.scalding.HyperLogLogMonoid
 val hllMonoid = new HyperLogLogMonoid(bits = 4)
 ```
 
-### Create HLLs from your data
+### Step 2: Create HLLs from your data
 HyperLogLogMonoid has a `create` method which takes a hashed element (as a `Array[Byte]`) and returns an `HLL` which represents a set containing the given element.
 
 We can create an HLL containing a list of elements by creating HLLs for each element using the `create` method, and combining the elements using the HyperLogLogMonoid's `sum` method.
@@ -30,9 +30,43 @@ val combinedHLL = hllMonoid.sum(seqHll)
 
 Note that we were able to call `hllMonoid.create` on an `Int` because we imported the implicit conversion `int2Bytes` that converts an `Int` into a `Array[Byte]`.
 
-### Approximating set cardinality using an HLL
+### Step 3: Approximating set cardinality using an HLL
 
 We can use the `sizeOf` to estimate the approximate number of distinct elements in the multiset.
 ```scala
 val approxSizeOf: Approximate[Long] = hllMonoid.sizeOf(combinedHLL)
-`
+```
+
+## HyperLogLogAggregator
+
+The `HyperLogLogAggregator` object contains some methods that make it easy to instantiate Algebird Aggregators that internally use HLLs.
+
+We will only mention the generic Aggregators here; to learn more about the `Array[Byte]` aggregators, see [the source code of HyperLogLog](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala).
+
+### `HyperLogLogAggregator.withErrorGeneric[K: Hash128](error: Double)`
+This aggregator builds a `HLL` from a `TraversableOnce` of `K`s, where `K` must have an implicit `Hash128` function defined.
+Implicit values of `Hash128`s are defined for many commonly used types, such as `Int`, `Long`, `String`, `Array[Byte]`, `Array[Int]`, and `Array[Long]`.
+
+`withErrorGeneric` takes an `error`, which must be a Double in the range (0,1).
+```scala
+val agg = HyperLogLogAggregator.withErrorGeneric[Int](0.01)
+val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
+val combinedHll: HLL = agg(data)
+```
+
+### `HyperLogLogAggregator.withBits[K: Hash128](bits: Int)`
+Similar to `withErrorGeneric`, but takes the number of bits as an Int.
+```scala
+val agg = HyperLogLogAggregator.withBits[Int](9)
+val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
+val combinedHll: HLL = agg(data)
+```
+
+### `HyperLogLogAggregator.sizeWithErrorGeneric[K: Hash128](err: Double)`
+Like `withErrorGeneric`, but returns an estimated size instead of an `HLL`. (Note that this aggregator presents a `Long`, not an `Approximate[Long]`!)
+
+```scala
+val agg = HyperLogLogAggregator.sizeWithErrorGeneric[Int](0.01)
+val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
+val approximateSize: Long = agg(data)
+```
