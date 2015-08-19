@@ -1,6 +1,8 @@
 HyperLogLog is an approximate data structure that approximately counts the number of distinct elements in a multiset. (See https://en.wikipedia.org/wiki/HyperLogLog)
 
-In Algebird, the HLL abstract class can be used as an approximate multiset that can contain any type that can be hashed. (HLL does not take type parameters, so technically it can be used to contain objects of different types, as long as they can all be hashed.)
+In Algebird, the HLL abstract class can be used like a multiset whose only ability is to report its approximate distinct count. If you want to be able to lookup whether elements are in the set, consider using a BloomFilter, which can both check for set membership and report approximate size, but is less accurate.
+
+(HLL does not take type parameters, so technically it can be used to contain objects of different types, as long as they can all be hashed.)
 
 HLLs cannot be instantiated directly. Instead, you must create them using one of the following strategies:
 
