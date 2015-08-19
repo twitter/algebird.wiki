@@ -21,11 +21,20 @@ Please add more below:
 
 Ideally we'd have documentation on the overall concepts and on each of the interesting data structures.
 
+### Intro
 - [[The Basic Traits]]
-- [[HyperLogLog]]
-- [[CountMinSketch]]
-- [[SketchMap]]
+
+### Approximate Data Structures
 - [[Bloom Filters]]
+- [[CountMinSketch]]
+- [[DecayedValue and DecayedVector]]
+- [[HyperLogLog and HyperLogLogSeries]]
+- [[SketchMap]]
+- [[SpaceSaver]]
+- [[QTree]]
+
+### Other
+- [[Cube and Roll-up]]
 - [[The Five Moments]]
 - [[Serializing Algebird's Case Classes]]
 - [[Algebird and Bijection]]
