@@ -34,7 +34,7 @@ Ideally we'd have documentation on the overall concepts and on each of the inter
 - [[QTree]]
 
 ### Other
-- [[Cube and Roll-up]]
+- [[Cube and Rollup]]
 - [[The Five Moments]]
 - [[Serializing Algebird's Case Classes]]
 - [[Algebird and Bijection]]
