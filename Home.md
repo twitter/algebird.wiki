@@ -28,7 +28,7 @@ Ideally we'd have documentation on the overall concepts and on each of the inter
 - [[Bloom Filters]]
 - [[CountMinSketch]]
 - [[DecayedValue and DecayedVector]]
-- [[HyperLogLog and HyperLogLogSeries]]
+- [[HyperLogLog and HyperLogLogSeries|HyperLogLog]]
 - [[SketchMap]]
 - [[SpaceSaver]]
 - [[QTree]]
