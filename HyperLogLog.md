@@ -7,7 +7,7 @@ Internally, HLL represents its elements using hashes, which are internally repre
 HLLs cannot be instantiated directly. Instead, you must create them using one of the following strategies:
 
 ## HyperLogLogMonoid
-The `HyperLogLogMonoid` class is the simplest way to create HLLs. `HyperLogLogMonoid` is quite barebones, so, in most situations, it makes sense to use one of the other strategies mentioned below.
+The `HyperLogLogMonoid` class is the simplest way to create HLLs. `HyperLogLogMonoid` is quite barebones, so, in most situations, it makes sense to use the `HyperLogLogAggregator` methods mentioned below.
 
 ### Step 1: Create a HyperLogLogMonoid
 The HyperLogLogMonoid constructor takes an Int `bits`, which represents the number of bits of the hash function that the HLL uses. The more bits you use, the more space the HLLs will take up, and the more precise your estimates will be. For a better understanding of the space-to-accuracy trade-off, see [this table](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala#L197) or use one of the other strategies mentioned below, which allow you to specify the desired error.
