@@ -1,6 +1,6 @@
-HyperLogLog is an approximate data structure that approximately counts the number of distinct elements in a multiset. (See https://en.wikipedia.org/wiki/HyperLogLog)
+HyperLogLog is an approximation algorithm that estimates the number of distinct elements in a multiset using a constant amount of memory. (See https://en.wikipedia.org/wiki/HyperLogLog)
 
-In Algebird, the HLL abstract class can be used like a multiset whose only ability is to report its approximate distinct count. If you want to be able to lookup whether elements are in the set, consider using a BloomFilter, which can both check for set membership and report approximate size, but is less memory-efficient than a HLL.
+In Algebird, HLL is an abstract class that can be used like a multiset. Unlike a normal set, HLL's only ability is to report its approximate distinct count. If you want to be able to lookup whether elements are in the set, consider using a BloomFilter, which can both check for set membership and report approximate size, but is less memory-efficient than a HLL.
 
 (HLL does not take type parameters, so technically it can be used to contain objects of different types, as long as they can all be hashed.)
 
