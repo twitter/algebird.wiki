@@ -45,20 +45,20 @@ val approxSizeOf: Approximate[Long] = hllMonoid.sizeOf(combinedHLL)
 
 The `HyperLogLogAggregator` object contains some methods that make it easy to instantiate Algebird Aggregators that internally use HLLs.
 
-We will only mention the generic Aggregators here; to learn more about the `Array[Byte]` aggregators, see [the source code of HyperLogLog](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala).
+We will only mention the generic Aggregators here. The generic aggregators require that we have an implicit `Hash128[K]` instance. Algebird has instances of `Hash128` for many common types such as `Int`, `Long` and `String`.
 
-### `HyperLogLogAggregator.withErrorGeneric[K: Hash128](error: Double)`
-This aggregator builds a `HLL` from a `TraversableOnce` of `K`s, where `K` must have an implicit `Hash128` function defined.
-Implicit values of `Hash128`s are defined for many commonly used types, such as `Int`, `Long`, `String`, `Array[Byte]`, `Array[Int]`, and `Array[Long]`.
+To learn more about the `Array[Byte]` aggregators, see [the source code of HyperLogLog](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala).
 
-`withErrorGeneric` takes an `error`, which must be a Double in the range (0,1).
+#### `HyperLogLogAggregator.withErrorGeneric[K: Hash128](error: Double)`
+This is an aggregator of type `Aggregator[K, HLL, HLL]`, which means that it builds a `HLL` from a `TraversableOnce` of `K`s.
+It takes an `error`, which must be a Double in the range (0,1).
 ```scala
 val agg = HyperLogLogAggregator.withErrorGeneric[Int](0.01)
 val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
 val combinedHll: HLL = agg(data)
 ```
 
-### `HyperLogLogAggregator.withBits[K: Hash128](bits: Int)`
+#### `HyperLogLogAggregator.withBits[K: Hash128](bits: Int)`
 Similar to `withErrorGeneric`, but takes the number of bits as an Int.
 ```scala
 val agg = HyperLogLogAggregator.withBits[Int](9)
@@ -66,8 +66,8 @@ val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
 val combinedHll: HLL = agg(data)
 ```
 
-### `HyperLogLogAggregator.sizeWithErrorGeneric[K: Hash128](err: Double)`
-Like `withErrorGeneric`, but returns an estimated size instead of an `HLL`. (Note that this aggregator presents a `Long`, not an `Approximate[Long]`!)
+#### `HyperLogLogAggregator.sizeWithErrorGeneric[K: Hash128](err: Double)`
+This is an aggregator of type `Aggregator[K, HLL, Long]`, which means that it presents a Long value. The Long that it returns is the estimated size of the combined HLL.
 
 ```scala
 val agg = HyperLogLogAggregator.sizeWithErrorGeneric[Int](0.01)
