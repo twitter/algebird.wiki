@@ -34,7 +34,7 @@ Note that we were able to call `hllMonoid.create` on an `Int` because we importe
 
 ### Step 3: Approximating set cardinality using an HLL
 
-We can use the `sizeOf` to estimate the approximate number of distinct elements in the multiset.
+We can use the `sizeOf` method to estimate the approximate number of distinct elements in the multiset.
 ```scala
 val approxSizeOf: Approximate[Long] = hllMonoid.sizeOf(combinedHLL)
 ```
