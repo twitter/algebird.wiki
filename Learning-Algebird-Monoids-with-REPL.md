@@ -159,29 +159,24 @@ sum2: com.twitter.algebird.QTree[Long] = QTree(0,4,16,0,Some(QTree(0,3,14,0,Some
 scala> sum.count
 res120: Long = 16
 
+
 scala> sum.upperBound
-res121: Double = 16.0
+res122: Double = 16.0
 
 scala> sum.lowerBound
-res122: Double = 0.0
+res123: Double = 0.0
 
 scala> sum.quantileBounds(.5)
-res126: (Double, Double) = (4.0,5.0)
-
-scala> math.random
-res127: Double = 0.20926241895324948
-
-scala> 1 to 10
-res128: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+res124: (Double, Double) = (5.0,6.0)
 
 scala> sum.quantileBounds(.5)
-res129: (Double, Double) = (4.0,5.0)
+res125: (Double, Double) = (5.0,6.0)
 
 scala> sum.quantileBounds(.25)
-res130: (Double, Double) = (2.0,3.0)
+res126: (Double, Double) = (3.0,4.0)
 
 scala> sum.quantileBounds(.75)
-res131: (Double, Double) = (6.0,7.0)
+res127: (Double, Double) = (7.0,8.0)
 ```
 
 # Count Min Sketch
