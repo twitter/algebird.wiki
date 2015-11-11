@@ -15,7 +15,7 @@ The `HyperLogLogMonoid` class is the simplest way to create HLLs. `HyperLogLogMo
 The HyperLogLogMonoid constructor takes an Int `bits`, which represents the number of bits of the hash function that the HLL uses. The more bits you use, the more space the HLLs will take up, and the more precise your estimates will be. For a better understanding of the space-to-accuracy trade-off, see [this table](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala#L197) or use one of the other strategies mentioned below, which allow you to specify the desired error.
 
 ```scala
-import com.twitter.scalding.HyperLogLogMonoid
+import com.twitter.algebird.HyperLogLogMonoid
 val hllMonoid = new HyperLogLogMonoid(bits = 4)
 ```
 
@@ -25,11 +25,11 @@ HyperLogLogMonoid has a `create` method which takes a hashed element (as a `Arra
 We can create an HLL containing a list of elements by creating HLLs for each element using the `create` method, and combining the elements using the HyperLogLogMonoid's `sum` method.
 
 ```scala
-import com.twitter.scalding.HyperLogLog.int2Bytes
+import com.twitter.algebird.HyperLogLog.int2Bytes
 val data = List(1, 1, 2, 2, 3, 3, 4, 4, 5, 5)
 
 val hlls = data.map { hllMonoid.create(_) }
-val combinedHLL = hllMonoid.sum(seqHll)
+val combinedHLL = hllMonoid.sum(hlls)
 ```
 
 Note that we were able to call `hllMonoid.create` on an `Int` because we imported the implicit conversion `int2Bytes` that converts an `Int` into a `Array[Byte]`.
@@ -38,7 +38,7 @@ Note that we were able to call `hllMonoid.create` on an `Int` because we importe
 
 We can use the `sizeOf` method to estimate the approximate number of distinct elements in the multiset.
 ```scala
-val approxSizeOf: Approximate[Long] = hllMonoid.sizeOf(combinedHLL)
+val approxSizeOf = hllMonoid.sizeOf(combinedHLL)
 ```
 
 ## HyperLogLogAggregator
