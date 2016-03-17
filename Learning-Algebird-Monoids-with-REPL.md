@@ -149,8 +149,6 @@ sum.quantileBounds(.5)
 sum.quantileBounds(.25)
 sum.quantileBounds(.75)
 
-
-
 scala> import com.twitter.algebird.QTree
 import com.twitter.algebird.QTree
 
