@@ -197,25 +197,30 @@ res127: (Double, Double) = (7.0,8.0)
 # Count Min Sketch
 ```scala
 import com.twitter.algebird._
+import com.twitter.algebird.CMSHasherImplicits._
 val DELTA = 1E-10
 val EPS = 0.001
 val SEED = 1
-val CMS_MONOID = new CountMinSketchMonoid(EPS, DELTA, SEED)
+val HEAVY_HITTERS_PCT = 0.01
+val CMS_MONOID = TopPctCMS.monoid[Long](EPS, DELTA, SEED, HEAVY_HITTERS_PCT)
 val data = List(1L, 1L, 3L, 4L, 5L)
 val cms = CMS_MONOID.create(data)
 cms.totalCount
 cms.frequency(1L).estimate
 cms.frequency(2L).estimate
 cms.frequency(3L).estimate
-val data = List("1", "2", "3", "4", "5")
+val data = List(1, 2, 3, 4, 5)
 val cms = CMS_MONOID.create(data)
 
 
+scala> import com.twitter.algebird._
+scala> import com.twitter.algebird.CMSHasherImplicits._
 scala> val DELTA = 1E-10
 scala> val EPS = 0.001
 scala> val SEED = 1
+scala> val HEAVY_HITTERS_PCT = 0.01
 
-scala> val CMS_MONOID = new CountMinSketchMonoid(EPS, DELTA, SEED)
+scala> val CMS_MONOID = TopPctCMS.monoid[Long](EPS, DELTA, SEED, HEAVY_HITTERS_PCT)
 CMS_MONOID: com.twitter.algebird.CountMinSketchMonoid = com.twitter.algebird.CountMinSketchMonoid@2972781c
 
 scala> val data = List(1L, 1L, 3L, 4L, 5L)
