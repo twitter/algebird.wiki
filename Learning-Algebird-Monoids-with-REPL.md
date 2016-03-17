@@ -134,6 +134,23 @@ res: Boolean = true
 
 # QTree
 ```scala
+import com.twitter.algebird.QTree
+val data = List(1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8)
+val seqQTree = data.map { QTree(_) }
+import com.twitter.algebird.QTreeSemigroup
+val qtSemigroup = new QTreeSemigroup[Long](6)
+val sum = qtSemigroup.sumOption(seqQTree).get
+val sum2 = seqQTree.reduce{qtSemigroup.plus(_,_)}
+sum.count
+sum.upperBound
+sum.lowerBound
+sum.quantileBounds(.5)
+sum.quantileBounds(.5)
+sum.quantileBounds(.25)
+sum.quantileBounds(.75)
+
+
+
 scala> import com.twitter.algebird.QTree
 import com.twitter.algebird.QTree
 
